@@ -162,6 +162,23 @@ export async function jsonSafeFile(file: File): Promise<string> {
 }
 
 /**
+ * Keep only the first model of an ensemble.
+ */
+export function firstModel(pdb: string): string {
+  const end = pdb.indexOf("\nENDMDL");
+  return end === -1 ? pdb : pdb.slice(0, end) + "\nENDMDL\nEND\n";
+}
+
+/**
+ * Compress and encode a structure for the restraints web service,
+ * which reads all models of an ensemble as one structure,
+ * so only the first model is sent.
+ */
+export async function restraintsSafeFile(file: File): Promise<string> {
+  return jsonSafeFile(new File([firstModel(await file.text())], file.name));
+}
+
+/**
  * Base64 decode and decompress with gzip
  *
  * @param structure
@@ -250,7 +267,7 @@ export async function processUserStructure(
     targetChain,
     preprocessPipeline,
   );
-  const safeProcessed = await jsonSafeFile(processed);
+  const safeProcessed = await restraintsSafeFile(processed);
   let surfaceResidues: Record<string, number[]> = {};
   let errors: RestraintsErrors | undefined = undefined;
   let error: string | undefined = undefined;
