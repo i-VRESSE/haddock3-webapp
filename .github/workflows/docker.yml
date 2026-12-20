@@ -16,7 +16,7 @@ jobs:
       contents: read
     env:
       HADDOCK3_GHORG: "haddocking"
-      HADDOCK3_VERSION: "2026.7.0"
+      HADDOCK3_VERSION: "2026.12.0"
       BARTENDER_VERSION: "v0.5.4"
       LIGHTDOCK_VERSION: "0.9.4"
     steps:
