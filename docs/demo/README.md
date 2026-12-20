@@ -175,7 +175,7 @@ HADDOCK can deal with a large class of modeling problems including protein-prote
 ### Usage of software
 
 The HADDOCK2 web application has on average 100 jobs per day and over 50.000 registered users.
-See https://rascar.science.uu.nl/stats
+See https://wenmr.science.uu.nl/stats
 
 ### HADDOCK3 vs HADDOCK2
 
@@ -188,7 +188,7 @@ See https://rascar.science.uu.nl/stats
 
 ### HADDOCK3 web application vs HADDOCK2 application
 
-The HADDOCK2 web application at https://rascar.science.uu.nl/haddock2.4/ only allows for docking.
+The HADDOCK2 web application at https://wenmr.science.uu.nl/haddock2.4/ only allows for docking.
 With HADDOCK3 web application you can still do docking, but also pick from several other scenarios or build a workflow from scratch.
 
 The HADDOCK3 web application can be run by anyone, while the HADDOCK2 web application is only available to the BonvinLab.

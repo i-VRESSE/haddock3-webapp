@@ -53,7 +53,7 @@ Only do this step when you want to update the complete job zip file on SURFDrive
 
 When you do not have time to run a job, you can upload a completed job with the following steps:
 
-1. Download `antibody-antigen-completed.zip` from <https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE/> download with `curl -L -o antibody-antigen-completed.zip https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE/download`
+1. Download `antibody-antigen-completed.zip` from <https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE> download with `curl -L -o antibody-antigen-completed.zip https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE/download`
 1. Go to <http://localhost:8000/upload>
 1. Select "Run: Archive of a haddock3 run" option
 1. Upload the `antibody-antigen-completed.zip` file and press submit button.
