@@ -18,7 +18,7 @@ To run end-to-end tests (`tests/*.spec.ts`) with [Playwright](https://playwright
 ```sh
 docker compose -f deploy/arq/docker-compose.yml -p playwright pull
 docker compose -f deploy/arq/docker-compose.yml -p playwright build
-# To avoid flakyness, start in a fresh state
+# To avoid flakiness, start in a fresh state
 docker compose -f deploy/arq/docker-compose.yml -p playwright down -v
 # Install browsers
 npx playwright install
@@ -30,7 +30,7 @@ npx playwright test --headed --timeout 0
 npx playwright test --project webkit
 ```
 
-Playwright can not be run when you are inside a devcontainer. You need to run it on your host machine.
+Playwright cannot be run when you are inside a devcontainer. You need to run it on your host machine.
 
 ## Component testing and development
 

@@ -34,7 +34,7 @@ To better use your hardware, you can configure the deployment in 2 places
 
 ## Alternative versions
 
-The commands above uses the latest released version of the repositories.
+The commands above use the latest released version of the repositories.
 If you are interested in using a different version of the repositories,
 for example if you want to try out a feature in a haddock3 pull request,
 you can change the version of each repository by setting environment variables.
@@ -51,7 +51,7 @@ To use images from certain pull requests use the following command:
 WEBAPP_TAG=pr-104 BARTENDER_TAG=pr-104 CERTMAKER_TAG=pr-104 docker compose -f deploy/arq/docker-compose.yml up --pull always
 ```
 
-To use image from a certain released version use the following command:
+To use images from a certain released version use the following command:
 
 ```shell
 WEBAPP_TAG=0.2.1 BARTENDER_TAG=0.2.1 CERTMAKER_TAG=0.2.1 docker compose -f deploy/arq/docker-compose.yml up --pull always
@@ -64,7 +64,7 @@ To build with prefix /haddock3/ use the following command:
 docker compose -f deploy/arq/docker-compose.yml build --build-arg HADDOCK3WEBAPP_PREFIX=/haddock3/
 ```
 
-To use build with another haddock3 version use
+To build with another haddock3 version use
 
 ```shell
 docker compose -f deploy/arq/docker-compose.yml build bartender --build-arg HADDOCK3_VERSION=pr-107

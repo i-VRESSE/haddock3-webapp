@@ -2,11 +2,11 @@
 
 The bartender web service is used to submit jobs to the Haddock3 application.
 
-See bartender [documentation](https://i-vresse-bartender.readthedocs.io/en/latest/) how to setup, configure and run the bartender web service.
+See bartender [documentation](https://i-vresse-bartender.readthedocs.io/en/latest/) for how to set up, configure and run the bartender web service.
 
 ## API Client
 
-This web app uses a openapi client to consume the bartender web service.
+This web app uses an OpenAPI client to consume the bartender web service.
 
 The client can be (re-)generated with
 
@@ -35,7 +35,7 @@ Here the haddock3 web application signs the token and the bartender web service 
 In this way the bartender web service only accepts tokens signed by the haddock3 web application.
 The haddock3 web application will generate a short lifetime token for a user when he/she needs to submit a job or get info on jobs.
 
-The haddock3 web application needs the location the private key file, it is by default `private_key.pem` or the value of the `BARTENDER_PRIVATE_KEY` environment variable.
+The haddock3 web application needs the location of the private key file, it is by default `private_key.pem` or the value of the `BARTENDER_PRIVATE_KEY` environment variable.
 
 ```sh
 BARTENDER_PRIVATE_KEY=private_key.pem
@@ -52,12 +52,12 @@ BARTENDER_PUBLIC_KEY=public_key.pem
 This web app **requires** that certain applications and interactive applications are configured in the bartender web service.
 See [config-haddock3.yaml](https://github.com/i-VRESSE/bartender/blob/main/config-haddock3.yaml) for the required configuration.
 
-If haddock3 command can not be found by bartender service in PATH then use an absolute path to it.
+If the haddock3 command cannot be found by bartender service in PATH then use an absolute path to it.
 
 ## Haddock3 catalogs
 
-To show which modules and parameters are available in the workflow builder, the haddock3 web application uses the catalogs from the [workflow builder](https://github.com/i-VRESSE/workflow-builder/tree/main/packages/haddock3_catalog/public/catalog).
-, which in turn are generated from the [haddock3 defaults.yaml](https://github.com/haddocking/haddock3/blob/main/src/haddock/modules/defaults.yaml).
+To show which modules and parameters are available in the workflow builder, the haddock3 web application uses the catalogs from the [workflow builder](https://github.com/i-VRESSE/workflow-builder/tree/main/packages/haddock3_catalog/public/catalog),
+which in turn are generated from the [haddock3 defaults.yaml](https://github.com/haddocking/haddock3/blob/main/src/haddock/modules/defaults.yaml).
 
 This repo has a copy of the catalogs, stored at `./app/catalogs/*.yaml`.
 
@@ -67,7 +67,7 @@ To fetch the latest catalogs run
 npm run catalogs
 ```
 
-To fetch catalogs from another branch then `main` in the workflow builder repo use
+To fetch catalogs from another branch than `main` in the workflow builder repo use
 
 ```shell
 WBTAG='someotherbranchname' npm run catalogs

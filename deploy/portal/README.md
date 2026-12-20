@@ -1,4 +1,4 @@
-# Haddock3 webapp within BonvinLab computational stuctural biology portal
+# Haddock3 webapp within BonvinLab computational structural biology portal
 
 See [docs of portal mode](../../docs/portal.md) for more information.
 

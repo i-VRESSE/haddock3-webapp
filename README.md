@@ -5,7 +5,7 @@
 [![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow)](https://fair-software.eu)
 [![Node.js CI](https://github.com/i-VRESSE/haddock3-webapp/actions/workflows/ci.yml/badge.svg)](https://github.com/i-VRESSE/haddock3-webapp/actions/workflows/ci.yml)
 
-[Haddock3](https://github.com/haddocking/haddock3) (High Ambiguity Driven protein-protein DOCKing) is a an information-driven flexible docking approach for the modeling of biomolecular complexes. This software wraps the the haddock3 command line tool in a web application. The web application makes it easy to make a configuration file, run it and show the results.
+[Haddock3](https://github.com/haddocking/haddock3) (High Ambiguity Driven protein-protein DOCKing) is an information-driven flexible docking approach for the modeling of biomolecular complexes. This software wraps the haddock3 command line tool in a web application. The web application makes it easy to make a configuration file, run it and show the results.
 
 Uses
 
@@ -42,11 +42,11 @@ Web app->>+Bartender: Result of job
 ## Deployment
 
 Deployments with containers are explained in [deploy/README.md](deploy/README.md).
-The easiest deployment is with a single worker at [deploy/arq/README.mnd](deploy/arq/README.md).
+The easiest deployment is with a single worker at [deploy/arq/README.md](deploy/arq/README.md).
 
 ## Setup
 
-The web app is written in [Node.js](https://nodejs.org/) to install dependencies run:
+The web app is written in [Node.js](https://nodejs.org/). To install dependencies run:
 
 ```shell
 npm install
@@ -56,7 +56,7 @@ Configuration of the web application is done via `.env` file or environment vari
 For configuration of authentication & authorization see [docs/auth.md](docs/auth.md).
 For configuration of job submission see [docs/bartender.md#configuration](docs/bartender.md#configuration).
 For configuration of how to rewrite the submitted workflow file see [docs/rewrite.md](docs/rewrite.md).
-For instructions to run within the BonvinLab computational stuctural biology portal see [docs/portal](docs/portal.md).
+For instructions to run within the BonvinLab computational structural biology portal see [docs/portal.md](docs/portal.md).
 
 Use [.env.example](./.env.example) as a template:
 
@@ -65,7 +65,7 @@ cp .env.example .env
 # Edit .env file
 ```
 
-Create rsa key pair for signing & verifying JWT tokens for bartender web service with:
+Create an RSA key pair for signing & verifying JWT tokens for bartender web service with:
 
 ```shell
 openssl genpkey -algorithm RSA -out private_key.pem \
@@ -76,11 +76,11 @@ openssl rsa -pubout -in private_key.pem -out public_key.pem
 ## Bartender web service
 
 The bartender web service should be running if you want to submit jobs.
-See [docs/bartender.md](docs/bartender.md) how to set it up.
+See [docs/bartender.md](docs/bartender.md) for how to set it up.
 
 ## Haddock3 restraints web service
 
-The scenario forms uses the [haddock3 restraints web service](https://github.com/haddocking/haddock3/blob/main/src/haddock/clis/restraints/webservice.py). to calculate restraints based on given active residues and structures.
+The scenario forms use the [haddock3 restraints web service](https://github.com/haddocking/haddock3/blob/main/src/haddock/clis/restraints/webservice.py) to calculate restraints based on given active residues and structures.
 
 For the web application to use this service, it needs to be running with
 

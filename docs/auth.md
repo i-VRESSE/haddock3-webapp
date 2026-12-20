@@ -29,7 +29,7 @@ Or use `SESSIONS_SECRET_FILE` environment variable to read the secret from a fil
 
 ## Social logins
 
-To enable GitHub or Orcid or EGI Check-in login the web app needs following environment variables.
+To enable GitHub or Orcid or EGI Check-in login the web app needs the following environment variables.
 
 ```shell
 HADDOCK3WEBAPP_GITHUB_CLIENT_ID=...
@@ -46,18 +46,18 @@ HADDOCK3WEBAPP_EGI_ENVIRONMENT=production  # could also be 'development' or 'dem
 ```
 
 Only use social logins where the email address has been verified.
-Otherwise someone could create an social account with your email address and impersonate you.
+Otherwise someone could create a social account with your email address and impersonate you.
 
 ## GitHub login
 
 The web app can be configured to login with your
-[GitHub](https://gibhub.com) account.
+[GitHub](https://github.com) account.
 
 To enable perform following steps:
 
 1. Create a GitHub app
 
-   1. Goto <https://github.com/settings/apps/new>
+   1. Go to <https://github.com/settings/apps/new>
    2. Set Homepage URL to `http://localhost:8000/`
    3. Set Callback URL to `http://localhost:8000/auth/github/callback`
    4. Check `Request user authorization (OAuth) during installation`
@@ -107,12 +107,12 @@ To enable perform following steps:
 
 2. Create application
 
-   Goto
+   Go to
    [https://sandbox.orcid.org/developer-tools](https://sandbox.orcid.org/developer-tools)
    to register app.
 
    - Only one app can be registered per orcid account, so use alternate account
-     when primary account already has an registered app.
+     when primary account already has a registered app.
 
    - Your website URL does not allow localhost URL, so use
      `https://github.com/i-VRESSE/haddock3-webapp`
@@ -139,9 +139,9 @@ Steps are similar to [Orcid sandbox login](#orcid-sandbox-login), but
 
 - Unset `HADDOCK3WEBAPP_ORCID_SANDBOX` environment variable
 - Callback URL must use **https** scheme
-- Account emails don't have to be have be from `@mailinator.com` domain.
+- Account emails don't have to be from `@mailinator.com` domain.
 
-To host web app with https use a revserse proxy like [caddyserver](https://caddyserver.com/)
+To host web app with https use a reverse proxy like [caddyserver](https://caddyserver.com/)
 
 ```
 # Save as file called Caddyfile
@@ -177,10 +177,10 @@ To enable perform following steps:
 1. This web service needs to be [registered as a service provider in EGI Check-in](https://docs.egi.eu/providers/check-in/sp/).
    - Select protocol: OIDC Service
    - Callback should end with `/auth/egi/callback`
-   - Callback should for non-developement environments use https
+   - Callback should use https for non-development environments
    - Disable PKCE, as the
      [library](https://github.com/sergiodxa/remix-auth-oauth2/issues/24)
-     used for authentication does support PKCE
+     used for authentication does not support PKCE
 2. Append EGI SP credentials to `.env` file
    1. Add `HADDOCK3WEBAPP_EGI_CLIENT_ID=<Client id of EGI SP>`
    2. Add `HADDOCK3WEBAPP_EGI_CLIENT_SECRET=<Client secret of EGI SP>`

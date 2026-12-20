@@ -7,7 +7,7 @@ We want to make a haddock3 web application that uses
 - [haddock3](https://github.com/haddocking/haddock3) to compute
 - [haddock3-ui](https://github.com/i-VRESSE/haddock3-ui) for reusable UI components.
 
-As the workflow-builder is written in TypeScript, so we will use TypeScript for the web application.
+As the workflow-builder is written in TypeScript, we will use TypeScript for the web application.
 We are using NodeJS for runtime.
 
 ## OpenAPI client
@@ -22,7 +22,7 @@ A client can be generated with different tools.
 - [swagger-js](https://github.com/swagger-api/swagger-js), dynamic client
   - has no TypeScript support
 - [swagger-codegen](https://github.com/swagger-api/swagger-codegen)
-  - must download jar file self
+  - must download jar file yourself
 
 Picked `openapi-generator-cli` because it is easy to install and use.
 
@@ -35,7 +35,7 @@ As workflow-builder is written in React we need to use a meta framework that is 
 Looked at suggestions at <https://react.dev/learn/start-a-new-react-project>
 
 - [Next.js](https://nextjs.org/)
-  - unable to intergrate workflow builder as it uses wasm import which webpack wants to resolve at build time instead of runtime.
+  - unable to integrate workflow builder as it uses wasm import which webpack wants to resolve at build time instead of runtime.
 - [Remix](https://remix.run/)
   - workflow builder works without jumping through hoops
 - Gatsby
@@ -51,11 +51,11 @@ Picked Remix.
 - db client
 - Drizzle ORM
 
-Picked Drizzle ORM because it is more SQL-like and has less magic than prisma like dts generation or rust backend.
+Picked Drizzle ORM because it is more SQL-like and has less magic than Prisma, like dts generation or rust backend.
 
 ## Validation
 
 - zod
 - valibot
 
-Picked valibot as it newer.
+Picked valibot as it is newer.

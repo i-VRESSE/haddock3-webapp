@@ -1,6 +1,6 @@
 # Contributing
 
-We welcome contributions form everyone. Please use our [GitHub issue
+We welcome contributions from everyone. Please use our [GitHub issue
 tracker](https://github.com/i-VRESSE/haddock3-webapp/issues) for questions, ideas, bug
 reports, or feature requests.
 
@@ -9,12 +9,12 @@ If you want to make a pull request:
 1. discuss your idea first, before putting in a lot of effort
 1. refer to the [developer
    documentation](https://github.com/i-VRESSE/haddock3-webapp/tree/main#development)
-1. if needed, fork the repository to your own Github profile
+1. if needed, fork the repository to your own GitHub profile
 1. work on your own feature branch
 1. make sure the existing tests still work and add new tests (if necessary)
-1. update or expand the documentation;
+1. update or expand the documentation
 1. make sure your code follows the style guidelines
-1. don't be afraid to ask help with any of the above steps. We're happy to help!
+1. don't be afraid to ask for help with any of the above steps. We're happy to help!
 
 By participating in this project, you agree to abide by the [code of
 conduct](https://github.com/i-VRESSE/haddock3-webapp/blob/main/CODE_OF_CONDUCT.md).
@@ -27,15 +27,15 @@ If you want to contribute to the development of the webapp, you can follow the i
 
 You can develop inside a [devcontainer](https://containers.dev/) inside Visual Studio Code. The devcontainer includes all services required by the webapp.
 
-When you exit VS code the containers will keep running, kill by running `docker compose -f .devcontainer/docker-compose.yml -p haddock3-webapp_devcontainer down` in the terminal or in VS Code reopen folder outside container.
+When you exit VS Code the containers will keep running. Stop them by running `docker compose -f .devcontainer/docker-compose.yml -p haddock3-webapp_devcontainer down` in the terminal, or in VS Code reopen the folder outside the container.
 
 ### Development outside devcontainer
 
-To develop the webapp ouside a devcontainer you have the following services running:
+To develop the webapp outside a devcontainer you need the following services running:
 
 1. PostgreSQL database for user management
-2. [Bartender web service](https://github.com/i-VRESSE/bartender/) for job executation and input/output storage.
-3. [Haddock3 restraints web service]() for calculating restraints on scenario pages.
+2. [Bartender web service](https://github.com/i-VRESSE/bartender/) for job execution and input/output storage.
+3. [Haddock3 restraints web service](https://github.com/haddocking/haddock3/blob/main/src/haddock/clis/restraints/webservice.py) for calculating restraints on scenario pages.
 
 The PostgreSQL database can be started in a container with
 
@@ -63,7 +63,7 @@ npm run dev
 ```
 
 This will refresh & rebuild assets on file changes.
-Visiting a complicated page for the first time, will need a manual page reload, as the server optimizes dependencies.
+Visiting a complicated page for the first time will need a manual page reload, as the server optimizes dependencies.
 
 ## Other development commands
 
@@ -78,7 +78,7 @@ npm run format
 
 It's recommended to install an editor plugin (like the [VSCode Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)) to get auto-formatting on save.
 
-To lint according [eslint](https://eslint.org) run
+To lint according to [eslint](https://eslint.org) run
 
 ```sh
 npm run lint
@@ -112,8 +112,8 @@ npm start
 If you made changes to the webapp and want to create a new release, follow these steps:
 
 1. Update the version in `package.json`
-2. Goto the [releases page](https://github.com/i-VRESSE/haddock3-webapp/releases)
-3. Copy the first line in the description of the latest release to you clipboard.
+2. Go to the [releases page](https://github.com/i-VRESSE/haddock3-webapp/releases)
+3. Copy the first line in the description of the latest release to your clipboard.
 4. Click on the `Draft a new release` button
 5. Paste the line from the clipboard into the `Tag version` field
 6. Set tag and title to same version used in `package.json` with a `v` prefix.
