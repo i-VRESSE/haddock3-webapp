@@ -8,15 +8,15 @@
 - [Haddock3 webapp with single worker and docker compose](arq/README.md)
 - [Haddock3 webapp with remote slurm cluster and docker compose](remoteslurm/README.md)
 - [Haddock3 webapp with containerized slurm cluster and docker compose](containerslurm/README.md)
-- [Haddock3 webapp within BonvinLab computational stuctural biology portal](portal/README.md)
+- [Haddock3 webapp within BonvinLab computational structural biology portal](portal/README.md)
 
 ## Versions
 
 The webapp version is what is currently checked out.
 
-Versions of bartender, haddock3, openmm and lightdock are defined in the start of the [./Dockerfile.bartenderhaddock3](./Dockerfile.bartenderhaddock3) file.
+Versions of bartender, haddock3, openmm and lightdock are defined at the start of the [./Dockerfile.bartenderhaddock3](./Dockerfile.bartenderhaddock3) file.
 A version can be a git tag, branch or commit hash.
-They can be overwritten during build with
+They can be overridden during build with
 
 ```shell
 docker compose -f <docker compose file> build --build-arg HADDOCK3_VERSION=v3.0.0-beta.5
@@ -36,14 +36,14 @@ docker compose -f <docker compose file> down -v
 
 The Docker images are published on https://github.com/orgs/i-VRESSE/packages .
 
-Each image has same set of tags:
+Each image has the same set of tags:
 
-- `main`, build from HEAD of the main branch
-- `<version>`, build from that version tag
-- `latest`, build latest version tag
-- `pr-<number>`, build from that pull request
+- `main`, built from HEAD of the main branch
+- `<version>`, built from that version tag
+- `latest`, built from the latest version tag
+- `pr-<number>`, built from that pull request
 
-The images are avaliable for linux amd64 and linux arm64 platforms, but arm64 images are not build on pull requests.
+The images are available for linux amd64 and linux arm64 platforms, but arm64 images are not built on pull requests.
 
 When a pull request is closed, you are reminded in a comment to remove the images belonging to that pull request from the registry.
 
@@ -51,7 +51,7 @@ When a pull request is closed, you are reminded in a comment to remove the image
 
 Bartender web service with haddock3, lightdock, openmm executables.
 
-Image does contain cns executable, which is free for non-profit users, see https://github.com/haddocking/haddock3/blob/main/DISCLAIMER.md.
+The image contains the cns executable, which is free for non-profit users, see https://github.com/haddocking/haddock3/blob/main/DISCLAIMER.md.
 
 This image can be used to run the
 
@@ -66,7 +66,7 @@ Building of the latest tag can be triggered by creating a new release in this re
 
 ## certmaker image
 
-Generates a rsa private key (/certs/private_key.pem file) and public key (/certs/public_key.pem file) pair on startup.
+Generates an RSA private key (/certs/private_key.pem file) and public key (/certs/public_key.pem file) pair on startup.
 
 ## haddock3-webapp image
 
@@ -74,4 +74,4 @@ Haddock3 web application image.
 
 ## haddock3-webapp-portal image
 
-Haddock3 web application image build with `/haddock3/` prefix.
+Haddock3 web application image built with `/haddock3/` prefix.

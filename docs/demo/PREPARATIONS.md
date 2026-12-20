@@ -4,7 +4,7 @@ Below you'll see the instructions on how to SETUP all the necessary parts to mak
 
 ## Step 1: Download the input files
 
-So download the following structures should be from the PDB database:
+Download the following structures from the PDB database:
 
 - The antibody structure [4G6K](https://www.ebi.ac.uk/pdbe/entry/pdb/4g6k)
 - The antigen structure [4I1B](https://www.ebi.ac.uk/pdbe/entry/pdb/4i1b)
@@ -38,7 +38,7 @@ Only do this step when you want to update the complete job zip file on SURFDrive
 
 1. Follow steps 1-10 in [README.md#demonstration](./README.md#demonstration) to create a job.
    - Alternatively, you can upload workflow `input/antibody-antigen-workflow.zip` at <http://localhost:8080/upload>.
-1. Pres `Submit` button
+1. Press `Submit` button
 1. Wait for the job to complete, on my laptop it took 17 minutes
 1. Go to browse page of job
 2. Download the output as a zip file by pressing `Download` button in the `Module output` column.
@@ -46,14 +46,14 @@ Only do this step when you want to update the complete job zip file on SURFDrive
 4. Upload file to [SURFDrive](https://surfdrive.surf.nl)
 5. On SURFDrive make a public read-only passwordless, non-expiring, share link
 6.  Copy link to step 5b
-7. Download the input archive so it is easier submit job again
+7. Download the input archive so it is easier to submit the job again
 8. Rename and save as `input/antibody-antigen-workflow.zip`
 
 ## Step 6: Add completed job
 
-When you do not have time to run a job, you can upload a completed job with following steps:
+When you do not have time to run a job, you can upload a completed job with the following steps:
 
-1. Download `antibody-antigen-completed.zip` from <https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE/> download with `curl -L -o antibody-antigen-completed.zip https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE/download`
+1. Download `antibody-antigen-completed.zip` from <https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE> download with `curl -L -o antibody-antigen-completed.zip https://surfdrive.surf.nl/files/index.php/s/QI8071oKI5JqHlE/download`
 1. Go to <http://localhost:8000/upload>
 1. Select "Run: Archive of a haddock3 run" option
 1. Upload the `antibody-antigen-completed.zip` file and press submit button.
@@ -77,7 +77,7 @@ Optional steps to make uploaded completed job archive look like a just ran job
 3. Start recording
 4. Do demo in 2 scenes, before and after job running
 5. Stop recording
-6. Merge to scenes into one video with `mkvmerge -o hadodck3-webapp-demo.mkv haddock3-webapp-scene1.mkv + haddock3-webapp-scene2.mkv`
+6. Merge the two scenes into one video with `mkvmerge -o haddock3-webapp-demo.mkv haddock3-webapp-scene1.mkv + haddock3-webapp-scene2.mkv`
 7. Write subtitles with a subtitle editor
-8. Merge subtitles with `mkvmerge -o hadodck3-webapp-demo.subtitled.mkv haddock3-webapp-demo.mkv haddock3-webapp-demo.srt`
+8. Merge subtitles with `mkvmerge -o haddock3-webapp-demo.subtitled.mkv haddock3-webapp-demo.mkv haddock3-webapp-demo.srt`
 9. Upload to SURFDrive

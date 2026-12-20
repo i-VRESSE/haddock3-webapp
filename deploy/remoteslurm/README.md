@@ -14,4 +14,4 @@ The haddock3 webapp should be running on http://localhost:8080
 ## SSH Private key
 
 By default the bartender webservice will ssh/sftp to a remote machine using a password.
-To use a private key, you must mount the private key into the container see [./docker-compose.yml](./docker-compose.yml) for a commented out example.
+To use a private key, you must mount the private key into the container, see [./docker-compose.yml](./docker-compose.yml) for a commented out example.

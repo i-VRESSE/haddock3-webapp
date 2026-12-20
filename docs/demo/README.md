@@ -1,6 +1,6 @@
 # Demonstration
 
-This a demonstration of the [Antibody-antigen modelling tutorial](https://www.bonvinlab.org/education/HADDOCK3/HADDOCK3-antibody-antigen/), but instead of using the Haddock3 command line interface, we will use the webapp.
+This is a demonstration of the [Antibody-antigen modelling tutorial](https://www.bonvinlab.org/education/HADDOCK3/HADDOCK3-antibody-antigen/), but instead of using the Haddock3 command line interface, we will use the webapp.
 
 This demo must be prepared using the [preparations](PREPARATIONS.md) guide.
 This demo is also available as a subtitled screencast 
@@ -13,12 +13,12 @@ We are using Interleukin-1β as antigen and gevokizumab as antibody in this demo
 Interleukin-1β plays a central role in the regulation of immune and inflammatory responses.
 Gevokizumab inhibits the activity of interleukin-1β.
 
-1. Goto start page at http://localhost:8000
-2. Goto scenarios page
-3. Goto Antibody-antigen scenario page
+1. Go to start page at http://localhost:8000
+2. Go to scenarios page
+3. Go to Antibody-antigen scenario page
 4. For antibody
 5. Upload `./input/4G6K.pdb` file
-6. Select chain `H`. (In the haddock3 cli tutorial the H and L chain are merged to chain A, here we just use chain H, see #171)
+6. Select chain `H`. (In the haddock3 cli tutorial the H and L chains are merged to chain A, here we just use chain H, see #171)
 7. Import active residues: `31,32,33,34,35,52,54,55,56,100,101,102,103,104,105,106,1031,1032,1049,1050,1053,1091,1092,1093,1094,1096`,
   these residues are the highly variable loops of the antibody also known as the paratope aka the region that binds the antigen. Residues predicted with [ProABC-2](https://github.com/haddocking/proabc-2), a deep learning framework to predict antibody paratope residues. 
 8. For antigen
@@ -27,12 +27,12 @@ Gevokizumab inhibits the activity of interleukin-1β.
 9. For reference structure upload `./input/4G6M.pdb` file. The reference structure is a PDB file with the antibody and antigen docked together.
 10. Refine in builder
 
-Do not submit as this will render laptop unusable for a while.
+Do not submit as this will render the laptop unusable for a while.
 
-1. Goto http://localhost:8000/jobs
+1. Go to http://localhost:8000/jobs
 2. Open job named `antibody-antigen-completed`
-3. Goto report page,
-4. Goto browse page
+3. Go to report page
+4. Go to browse page
 
 ## Features
 
@@ -44,13 +44,13 @@ Features of the web application that are nice to show off.
 
 - Processes the PDB files for you
   - Select chain
-  - Compute suface residues
+  - Compute surface residues
   - Compute restraint to keep chain together
-- Choose how use selected residues as restraints
+- Choose how to use selected residues as restraints
   - Treat all surface residues as passive residues
-  - Passive and/or Passive
+  - Active and/or passive
   - Treat surface neighbours as passive residues
-- Select residues in 3 different but syncronized ways
+- Select residues in 3 different but synchronized ways
   - Select residues in a 3D viewer
   - Select residues in a sequence viewer
   - Import a list of numbers
@@ -64,7 +64,7 @@ Features of the web application that are nice to show off.
 <details>
 <summary>Instructions</summary>
 
-Sceenshot can be replicated by either uploading [input/antibody-antigen-workflow.zip](./input/antibody-antigen-workflow.zip) or clicking edit in the browse page of the completed job, followed by clicking on text tab and clicking on `[rigidbody]` text and expanding sampling section.
+Screenshot can be replicated by either uploading [input/antibody-antigen-workflow.zip](./input/antibody-antigen-workflow.zip) or clicking edit in the browse page of the completed job, followed by clicking on text tab and clicking on `[rigidbody]` text and expanding sampling section.
 
 </details>
 
@@ -76,12 +76,12 @@ When you leave workflow builder page, any progress is saved and can be continued
 
 - Haddock3 always requires one or more input molecules as pdb files
 - To add nodes: Drag and drop modules from left to middle panel or click on it to append
-- Switch between a list of modules or the text representation of the workflow click on the Visual/Text tabs.
-- Standalone: Can used to construct a workflow, download it and run it yourself with the Haddock3 CLI.
+- To switch between a list of modules and the text representation of the workflow, click on the Visual/Text tabs.
+- Standalone: Can be used to construct a workflow, download it and run it yourself with the Haddock3 CLI.
 
 #### Form and text synchronization
 
-1. Select rigibody module
+1. Select rigidbody module
 2. Expand sampling
 3. Change to text tab
 4. Change number of models to generate to 2000
@@ -90,7 +90,7 @@ See how form and text visualization are synchronized.
 
 ### Report page
 
-A completed job willl show the output of last caprieval module.
+A completed job will show the output of last caprieval module.
 The clusters are shown in a table with all their scores and the top 4 structures. For the Haddock3 score the more negative the better.
 
 [![Screenshot of cluster table on the report page](./screenshots/report-table.png)](./screenshots/report-table.png)
@@ -106,17 +106,17 @@ CAPRI is a community wide yearly benchmark for docking methods.
 
 To zoom in on a chart, select it in the pulldown.
 
-If you found looking at the results that you want use a slightly different workflow, for example with different molecules, you can edit the job and resubmit it.
+If, looking at the results, you find that you want to use a slightly different workflow, for example with different molecules, you can edit the job and resubmit it.
 
 ### Browse page
 
 The browse page shows the output of all the modules.
-If the submitted workflow did not have a caprieval module the the browse page is shown.
+If the submitted workflow did not have a caprieval module then the browse page is shown.
 
 [![Screenshot of browse page of a completed job](./screenshots/browse.png)](./screenshots/browse.png)
 
 You can 
-1. download parts of the jobs like best ranked structures or the whole job.
+1. download parts of the job like best ranked structures or the whole job.
 2. browse the output files
 3. for some modules, rerun or look at their reports with plots.
 
@@ -133,7 +133,7 @@ The second best cluster has changed.
 
 By clicking on yellow triangle of the contactmap module to see the report.
 
-[![Screenshot of contactmap analyis report](./screenshots/contactmap.png)](./screenshots/contactmap.png)
+[![Screenshot of contactmap analysis report](./screenshots/contactmap.png)](./screenshots/contactmap.png)
 
 Shows per cluster how chain A and B are likely contacting each other.
 
@@ -151,7 +151,7 @@ Any reports generated by haddock3 cli can also be shown in the webapp in a new w
 
 This module is not part of the antibody-antigen scenario. It is part of the refine scenario, which can be run with https://github.com/haddocking/haddock3/blob/main/examples/refine-complex/data/e2a-hpr_1GGR.pdb as molecules and reference structure input. 
 
-This input will show for residue what the impact of a mutation would be.
+This input will show for each residue what the impact of a mutation would be.
 
 [![Screenshot of cluster bar graph of alascan report](./screenshots/alascan-cluster.png)](./screenshots/alascan-cluster.png)
 
@@ -165,17 +165,17 @@ Module will mutate the interface residues and calculate the energy differences b
 
 ### What is HADDOCK?
 
-Is software that tries to figure out how 2 or more molecules can fit together using information to tell which parts are important.
+It is software that tries to figure out how 2 or more molecules can fit together using information to tell which parts are important.
 
 HADDOCK (High Ambiguity Driven protein-protein DOCKing) is an information-driven flexible docking approach for the modeling of biomolecular complexes.
 
 HADDOCK distinguishes itself from ab-initio docking methods in the fact that it encodes information from identified or predicted protein interfaces in ambiguous interaction restraints (AIRs) to drive the docking process. It also allows to define specific unambiguous distance restraints (e.g. from MS cross-links) and supports a variety of other experimental data including NMR residual dipolar couplings, pseudo contact shifts and cryo-EM maps.
-HADDOCK can deal with a large class of modeling problems including protein-protein, protein-nucleic acids and protein-ligand complexes, including multi-bodies (N>2) assemblies.
+HADDOCK can deal with a large class of modeling problems including protein-protein, protein-nucleic acids and protein-ligand complexes, including multi-body (N>2) assemblies.
 
 ### Usage of software
 
 The HADDOCK2 web application has on average 100 jobs per day and over 50.000 registered users.
-See https://rascar.science.uu.nl/stats
+See https://wenmr.science.uu.nl/stats
 
 ### HADDOCK3 vs HADDOCK2
 
@@ -184,28 +184,28 @@ See https://rascar.science.uu.nl/stats
 3. HADDOCK3 is more modular and flexible, while HADDOCK2 can do one workflow
 4. HADDOCK3 workflow aka configuration file is in toml format
 5. HADDOCK3 accepts modules from the community
-6. HADDOCK3 has analyis modules, while in HADDOCK3 they where part of the web application
+6. HADDOCK3 has analysis modules, while in HADDOCK2 they were part of the web application
 
 ### HADDOCK3 web application vs HADDOCK2 application
 
-The HADDOCK2 web application at https://rascar.science.uu.nl/haddock2.4/ only allows for docking.
+The HADDOCK2 web application at https://wenmr.science.uu.nl/haddock2.4/ only allows for docking.
 With HADDOCK3 web application you can still do docking, but also pick from several other scenarios or build a workflow from scratch.
 
 The HADDOCK3 web application can be run by anyone, while the HADDOCK2 web application is only available to the BonvinLab.
 Pharmaceutical companies can run their own HADDOCK3 web application and their data can stay on their own network.
 
-### Re-usablity of software
+### Re-usability of software
 
-1. The workflow builder is a seperate piece of software that can be used in other projects to make a configuration file. You just need defined a JSON schema for the modules/nodes and use TOML format for the workflow output. See https://github.com/i-VRESSE/workflow-builder
-2. The jobs are executed by the bartender web service, which written in Python and can handle running jobs in a locally, pilot job framework, slurm batch scheduler or on the grid using DIRAC and can transfer files if needed to/from job executation location. See https://i-vresse-bartender.readthedocs.io/
-3. Generic UI components are in own package called [haddock3-ui](https://github.com/i-VRESSE/haddock3-ui). The HADDOCK3 CLI also uses this package to render clusters.
+1. The workflow builder is a separate piece of software that can be used in other projects to make a configuration file. You just need to define a JSON schema for the modules/nodes and use TOML format for the workflow output. See https://github.com/i-VRESSE/workflow-builder
+2. The jobs are executed by the bartender web service, which is written in Python and can handle running jobs locally, in a pilot job framework, slurm batch scheduler or on the grid using DIRAC and can transfer files if needed to/from the job execution location. See https://i-vresse-bartender.readthedocs.io/
+3. Generic UI components are in their own package called [haddock3-ui](https://github.com/i-VRESSE/haddock3-ui). The HADDOCK3 CLI also uses this package to render clusters.
 4. Testing running jobs on Slurm or Dirac can be done with the [Xenon docker images](https://github.com/xenon-middleware/xenon-docker-images).
 
 ### Deployment
 
 #### Bonvinlab
 
-The [bonvinlab](https://www.bonvinlab.org/) hosts the application and 10% of the computations are done on their cluster and the rest on the grid (for haddock2, not yet haddock3 as time of writing).
+The [bonvinlab](https://www.bonvinlab.org/) hosts the application and 10% of the computations are done on their cluster and the rest on the grid (for haddock2, not yet haddock3 at the time of writing).
 
 #### Local
 
