@@ -18,6 +18,8 @@ export function getCatalog(level: ExpertiseLevel) {
 
 function loadCatalog(catalog: ICatalog) {
   catalog.examples = {};
+  // deeprank needs the optional deeprank-gnn-esm install, which uses too much memory
+  catalog.nodes = catalog.nodes.filter((node) => node.id !== "deeprank");
   return hideExecutionParameters(alwaysPlotMatrix(prepareCatalog(catalog)));
 }
 
