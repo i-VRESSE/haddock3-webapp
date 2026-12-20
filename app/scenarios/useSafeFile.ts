@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { jsonSafeFile } from "./restraints";
+import { restraintsSafeFile } from "./restraints";
 
 export function useSafeFile(raw: File) {
   // gzipping and base64 encoding file can be slow, so we cache it
@@ -8,7 +8,7 @@ export function useSafeFile(raw: File) {
 
   useEffect(() => {
     const fetchSafeFile = async () => {
-      const result = await jsonSafeFile(raw);
+      const result = await restraintsSafeFile(raw);
       setSafeFile(result);
     };
     fetchSafeFile();

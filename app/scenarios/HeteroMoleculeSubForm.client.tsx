@@ -16,7 +16,11 @@ import { ActPassSelection } from "./ActPassSelection";
 import { Input } from "~/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
 import { Label } from "~/components/ui/label";
-import { jsonSafeFile, preprocessPdb, restrainBodies } from "./restraints";
+import {
+  preprocessPdb,
+  restrainBodies,
+  restraintsSafeFile,
+} from "./restraints";
 import { cn } from "~/lib/utils";
 import { CopyButton } from "./ResiduesSelect";
 import { useTheme } from "remix-themes";
@@ -211,7 +215,7 @@ export function HeteroMoleculeSubForm({
       "",
       `${newSelected.resname}-${newSelected.resno}`,
     );
-    const safeProcessed = await jsonSafeFile(processed);
+    const safeProcessed = await restraintsSafeFile(processed);
     const bodyRestraints = await restrainBodies(safeProcessed);
     setSelected(newSelected);
     setProcessedFile(processed);
